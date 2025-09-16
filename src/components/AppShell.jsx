@@ -1,74 +1,160 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { Home, Scan, ShoppingBag, Target, User, Leaf, Coins } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { 
+  Home, 
+  Camera, 
+  ShoppingBag, 
+  User, 
+  Building2,
+  Leaf
+} from 'lucide-react';
 
-const AppShell = ({ children, currentView, onViewChange, isWalletConnected }) => {
-  const { ecoBalance } = useApp();
-
-  const navItems = [
-    { id: 'dashboard', icon: Home, label: 'Home' },
-    { id: 'scan', icon: Scan, label: 'Scan' },
-    { id: 'marketplace', icon: ShoppingBag, label: 'Rewards' },
-    { id: 'campaigns', icon: Target, label: 'Challenges' },
-    { id: 'profile', icon: User, label: 'Profile' }
-  ];
-
+export function AppShell({ children }) {
+  const location = useLocation();
+  
+  const isActive = (path) => location.pathname === path;
+  
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
+    <div className="min-h-screen bg-eco-bg">
       {/* Header */}
-      <header className="bg-surface border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 eco-gradient rounded-lg flex items-center justify-center">
-              <Leaf className="text-white w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="font-bold text-xl text-text-primary">GreenLoop</h1>
-              <p className="text-xs text-text-secondary">Recycle • Earn • Impact</p>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-4">
-            {isWalletConnected && (
-              <div className="flex items-center space-x-2 bg-green-100 px-3 py-2 rounded-lg">
-                <Coins className="w-4 h-4 text-green-600" />
-                <span className="font-semibold text-green-800">{ecoBalance} ECOx</span>
+      <header className="bg-eco-surface shadow-eco-card border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-eco-primary rounded-full flex items-center justify-center">
+                <Leaf className="w-5 h-5 text-white" />
               </div>
-            )}
-            <ConnectButton />
+              <h1 className="text-xl font-bold text-eco-text-primary">GreenLoop</h1>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <Link 
+                to="/b2b" 
+                className="hidden sm:block text-sm text-eco-text-secondary hover:text-eco-primary transition-colors"
+              >
+                Business Portal
+              </Link>
+              <ConnectButton />
+            </div>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pb-20">
+      <main className="flex-1 pb-20 sm:pb-4">
         {children}
       </main>
 
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-surface border-t border-gray-200 px-4 py-2">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-around">
-            {navItems.map(({ id, icon: Icon, label }) => (
-              <button
-                key={id}
-                onClick={() => onViewChange(id)}
-                className={`flex flex-col items-center space-y-1 py-2 px-3 rounded-lg transition-all duration-200 ${
-                  currentView === id
-                    ? 'text-primary bg-green-50'
-                    : 'text-text-secondary hover:text-primary'
-                }`}
-              >
-                <Icon className="w-5 h-5" />
-                <span className="text-xs font-medium">{label}</span>
-              </button>
-            ))}
-          </div>
+      {/* Mobile Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-eco-surface border-t border-gray-200 sm:hidden">
+        <div className="flex justify-around items-center py-2">
+          <Link 
+            to="/" 
+            className={`flex flex-col items-center p-2 ${
+              isActive('/') ? 'text-eco-primary' : 'text-eco-text-secondary'
+            }`}
+          >
+            <Home className="w-6 h-6" />
+            <span className="text-xs mt-1">Home</span>
+          </Link>
+          
+          <Link 
+            to="/scan" 
+            className={`flex flex-col items-center p-2 ${
+              isActive('/scan') ? 'text-eco-primary' : 'text-eco-text-secondary'
+            }`}
+          >
+            <Camera className="w-6 h-6" />
+            <span className="text-xs mt-1">Scan</span>
+          </Link>
+          
+          <Link 
+            to="/marketplace" 
+            className={`flex flex-col items-center p-2 ${
+              isActive('/marketplace') ? 'text-eco-primary' : 'text-eco-text-secondary'
+            }`}
+          >
+            <ShoppingBag className="w-6 h-6" />
+            <span className="text-xs mt-1">Marketplace</span>
+          </Link>
+          
+          <Link 
+            to="/profile" 
+            className={`flex flex-col items-center p-2 ${
+              isActive('/profile') ? 'text-eco-primary' : 'text-eco-text-secondary'
+            }`}
+          >
+            <User className="w-6 h-6" />
+            <span className="text-xs mt-1">Profile</span>
+          </Link>
+          
+          <Link 
+            to="/b2b" 
+            className={`flex flex-col items-center p-2 ${
+              isActive('/b2b') ? 'text-eco-primary' : 'text-eco-text-secondary'
+            }`}
+          >
+            <Building2 className="w-6 h-6" />
+            <span className="text-xs mt-1">B2B</span>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Desktop Navigation */}
+      <nav className="hidden sm:fixed sm:top-20 sm:left-4 sm:w-64 sm:block">
+        <div className="eco-card p-4 space-y-2">
+          <Link 
+            to="/" 
+            className={`flex items-center space-x-3 p-3 rounded-eco-md transition-colors ${
+              isActive('/') ? 'bg-eco-primary text-white' : 'text-eco-text-secondary hover:bg-gray-100'
+            }`}
+          >
+            <Home className="w-5 h-5" />
+            <span>Home</span>
+          </Link>
+          
+          <Link 
+            to="/scan" 
+            className={`flex items-center space-x-3 p-3 rounded-eco-md transition-colors ${
+              isActive('/scan') ? 'bg-eco-primary text-white' : 'text-eco-text-secondary hover:bg-gray-100'
+            }`}
+          >
+            <Camera className="w-5 h-5" />
+            <span>Scan Items</span>
+          </Link>
+          
+          <Link 
+            to="/marketplace" 
+            className={`flex items-center space-x-3 p-3 rounded-eco-md transition-colors ${
+              isActive('/marketplace') ? 'bg-eco-primary text-white' : 'text-eco-text-secondary hover:bg-gray-100'
+            }`}
+          >
+            <ShoppingBag className="w-5 h-5" />
+            <span>Marketplace</span>
+          </Link>
+          
+          <Link 
+            to="/profile" 
+            className={`flex items-center space-x-3 p-3 rounded-eco-md transition-colors ${
+              isActive('/profile') ? 'bg-eco-primary text-white' : 'text-eco-text-secondary hover:bg-gray-100'
+            }`}
+          >
+            <User className="w-5 h-5" />
+            <span>Profile</span>
+          </Link>
+          
+          <Link 
+            to="/b2b" 
+            className={`flex items-center space-x-3 p-3 rounded-eco-md transition-colors ${
+              isActive('/b2b') ? 'bg-eco-primary text-white' : 'text-eco-text-secondary hover:bg-gray-100'
+            }`}
+          >
+            <Building2 className="w-5 h-5" />
+            <span>Business Portal</span>
+          </Link>
         </div>
       </nav>
     </div>
   );
-};
-
-export default AppShell;
+}

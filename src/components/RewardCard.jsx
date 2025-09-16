@@ -1,58 +1,62 @@
 import React from 'react';
-import { Coins, Star, Trophy } from 'lucide-react';
+import { Coins, Award, Gift } from 'lucide-react';
 
-const RewardCard = ({ variant = 'eco', title, value, subtitle, className = '' }) => {
-  const getVariantStyles = () => {
-    switch (variant) {
+export function RewardCard({ type, amount, item, name, rarity, timestamp, variant = 'default' }) {
+  const getIcon = () => {
+    switch (type) {
       case 'eco':
-        return {
-          bg: 'bg-gradient-to-br from-green-500 to-emerald-600',
-          icon: Coins,
-          iconBg: 'bg-green-400',
-          textColor: 'text-white'
-        };
-      case 'reputation':
-        return {
-          bg: 'bg-gradient-to-br from-purple-500 to-indigo-600',
-          icon: Star,
-          iconBg: 'bg-purple-400',
-          textColor: 'text-white'
-        };
+        return <Coins className="w-6 h-6 text-eco-primary" />;
       case 'nft':
-        return {
-          bg: 'bg-gradient-to-br from-amber-500 to-orange-600',
-          icon: Trophy,
-          iconBg: 'bg-amber-400',
-          textColor: 'text-white'
-        };
+        return <Award className="w-6 h-6 text-yellow-500" />;
       default:
-        return {
-          bg: 'bg-surface',
-          icon: Coins,
-          iconBg: 'bg-gray-100',
-          textColor: 'text-text-primary'
-        };
+        return <Gift className="w-6 h-6 text-eco-accent" />;
     }
   };
 
-  const styles = getVariantStyles();
-  const Icon = styles.icon;
+  const getTitle = () => {
+    if (type === 'eco') return `+${amount} ECOx`;
+    if (type === 'nft') return name;
+    return 'Reward';
+  };
 
-  return (
-    <div className={`${styles.bg} rounded-xl p-6 ${styles.textColor} ${className}`}>
-      <div className="flex items-center justify-between mb-4">
-        <div className={`w-12 h-12 ${styles.iconBg} rounded-lg flex items-center justify-center`}>
-          <Icon className="w-6 h-6" />
+  const getSubtitle = () => {
+    if (type === 'eco') return `for recycling ${item}`;
+    if (type === 'nft') return `${rarity} NFT Badge`;
+    return 'Special reward';
+  };
+
+  if (variant === 'placeholder') {
+    return (
+      <div className="eco-card p-4 animate-pulse">
+        <div className="flex items-center space-x-3">
+          <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+          <div className="flex-1">
+            <div className="h-4 bg-gray-200 rounded mb-2"></div>
+            <div className="h-3 bg-gray-200 rounded w-2/3"></div>
+          </div>
         </div>
       </div>
-      
-      <div className="space-y-1">
-        <h3 className="text-sm font-medium opacity-90">{title}</h3>
-        <div className="text-3xl font-bold">{value}</div>
-        <p className="text-sm opacity-75">{subtitle}</p>
+    );
+  }
+
+  return (
+    <div className="eco-card p-4 hover:shadow-eco-modal transition-shadow">
+      <div className="flex items-center space-x-3">
+        <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+          {getIcon()}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-eco-text-primary truncate">
+            {getTitle()}
+          </h3>
+          <p className="text-sm text-eco-text-secondary truncate">
+            {getSubtitle()}
+          </p>
+          <p className="text-xs text-eco-text-secondary mt-1">
+            {timestamp}
+          </p>
+        </div>
       </div>
     </div>
   );
-};
-
-export default RewardCard;
+}

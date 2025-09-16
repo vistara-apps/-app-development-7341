@@ -2,35 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --primary: hsl(150, 60%, 40%);
-  --accent: hsl(200, 80%, 50%);
-  --bg: hsl(230, 10%, 95%);
-  --surface: hsl(0, 0%, 100%);
-  --text-primary: hsl(230, 10%, 20%);
-  --text-secondary: hsl(230, 10%, 50%);
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-  min-height: 100vh;
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: hsl(230, 10%, 95%);
+  }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-primary text-white px-lg py-md rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  .eco-button-primary {
+    @apply bg-eco-primary text-white font-medium py-eco-md px-eco-lg rounded-eco-md;
+    @apply hover:opacity-90 transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-eco-primary focus:ring-offset-2;
   }
   
-  .btn-secondary {
-    @apply bg-surface text-primary border-2 border-primary px-lg py-md rounded-lg font-medium transition-all duration-300 hover:bg-primary hover:text-white;
+  .eco-button-secondary {
+    @apply bg-eco-surface border border-gray-300 text-eco-text-primary font-medium py-eco-md px-eco-lg rounded-eco-md;
+    @apply hover:bg-gray-50 transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-eco-accent focus:ring-offset-2;
   }
   
-  .card {
-    @apply bg-surface rounded-xl p-lg shadow-card border border-gray-100;
+  .eco-card {
+    @apply bg-eco-surface rounded-eco-lg shadow-eco-card border border-gray-100;
   }
   
-  .eco-gradient {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  .eco-input {
+    @apply w-full px-eco-md py-eco-md border border-gray-300 rounded-eco-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-eco-primary focus:border-transparent;
   }
 }

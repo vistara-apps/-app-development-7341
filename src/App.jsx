@@ -1,44 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import { useAccount } from 'wagmi';
-import AppShell from './components/AppShell';
-import Dashboard from './components/Dashboard';
-import Scanner from './components/Scanner';
-import Marketplace from './components/Marketplace';
-import Profile from './components/Profile';
-import Campaigns from './components/Campaigns';
-import { AppProvider } from './context/AppContext';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AppShell } from './components/AppShell';
+import { HomePage } from './pages/HomePage';
+import { ScanPage } from './pages/ScanPage';
+import { MarketplacePage } from './pages/MarketplacePage';
+import { ProfilePage } from './pages/ProfilePage';
+import { B2BPortalPage } from './pages/B2BPortalPage';
 
 function App() {
-  const [currentView, setCurrentView] = useState('dashboard');
-  const { isConnected } = useAccount();
-
-  const renderView = () => {
-    switch (currentView) {
-      case 'dashboard':
-        return <Dashboard />;
-      case 'scan':
-        return <Scanner onComplete={() => setCurrentView('dashboard')} />;
-      case 'marketplace':
-        return <Marketplace />;
-      case 'campaigns':
-        return <Campaigns />;
-      case 'profile':
-        return <Profile />;
-      default:
-        return <Dashboard />;
-    }
-  };
-
   return (
-    <AppProvider>
-      <AppShell 
-        currentView={currentView} 
-        onViewChange={setCurrentView}
-        isWalletConnected={isConnected}
-      >
-        {renderView()}
+    <Router>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/scan" element={<ScanPage />} />
+          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/b2b" element={<B2BPortalPage />} />
+        </Routes>
       </AppShell>
-    </AppProvider>
+    </Router>
   );
 }
 
